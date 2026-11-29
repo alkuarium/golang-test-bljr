@@ -42,19 +42,16 @@ func main() {
 
 	fmt.Scan(&n)
 	bacaData(&A, n)
-	fmt.Scan(&b)
+	fmt.Scan(&b,&k,&q)
+
 	fmt.Print("\nData awal : ")
 	cetakData(A, n)
 
-	fmt.Println("")
-	fmt.Scan(&k)
 	sisipData(&A, &n, b, k)
 	fmt.Print("\nData sisipan : ")
 	cetakData(A, n)
 	
-	fmt.Println("")
-	fmt.Scan(&q)
 	hapusData(&A,&n,q)
-	fmt.Print("data setelah dihapus : ")
+	fmt.Print("\ndata setelah dihapus : ")
 	cetakData(A, n)
 }
