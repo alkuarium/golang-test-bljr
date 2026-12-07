@@ -27,4 +27,7 @@ func main() {
 	fmt.Println("hasil dari data ", data) // Tampilkan data yang diterima.
 
 }
-// Trace: main 17->19->21 memulai send 8->10->11->13; main menunggu di 25 lalu cetak di 27, send lanjut ke 14.
+// Trace:
+// main: 17 -> 19 -> 21, lalu 23 -> 25 (menunggu) -> 27 (mencetak hasil).
+// send: 8 -> 10 -> 11 (jeda 2 detik) -> 13 (mengirim) -> 14 (mencetak status).
+// Baris 25 menunggu kiriman dari baris 13; cetakan baris 14 dan 27 bisa berbeda urutannya.
