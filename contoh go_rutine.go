@@ -27,8 +27,8 @@ func main() {
 	fmt.Println("hasil dari data ", data) // Tampilkan data yang diterima.
 
 }
-// Trace:
-// main (17) membuat channel tanpa buffer (19), menjalankan send (21), lalu menunggu data (25).
-// send (8) mencetak status (10), jeda 2 detik (11), lalu mengirim teks lewat channel (13).
-// Kiriman di baris 13 membuka tunggu di baris 25; main lalu mencetak data yang diterima (27).
-// send lanjut mencetak status di baris 14; urutan cetakan baris 14 dan 27 bisa berbeda.
+// Cara kerja:
+// Program membuat channel sebagai jalur pengiriman data, lalu menjalankan send bersamaan.
+// Program utama menampilkan pesan tunggu dan menunggu sampai ada data yang dikirim.
+// Sambil menunggu, send mencetak status, jeda 2 detik, lalu mengirim teks lewat channel.
+// Setelah menerima teks, program utama menampilkan hasilnya; dua pesan terakhir bisa tertukar urutannya.
