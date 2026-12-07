@@ -27,9 +27,10 @@ func main() {
 	fmt.Println("hasil dari data ", data) // Tampilkan data yang diterima.
 
 }
-// Alur kerja (nomor dalam kurung menunjukkan baris kode):
-// Program mulai dari main (17): membuat channel (19) sebagai jalur data, lalu menjalankan send (21).
-// send berjalan sebagai goroutine, sementara main mencetak pesan tunggu (23) lalu menunggu data (25).
-// Bersamaan, send (8) mencetak status (10), jeda (11), lalu mengirim teks lewat channel (13).
-// Kiriman di (13) diterima di (25), lalu main menampilkan hasilnya di (27).
-// send mencetak konfirmasi di (14); urutan cetakan di (14) dan (27) bisa berbeda.
+// Alur kerja:
+// Program mulai dari fungsi main di baris 17. Channel dibuat di baris 19, lalu send dijalankan di baris 21.
+// Fungsi send mulai di baris 8 dan berjalan bersamaan.
+// main mencetak pesan tunggu di baris 23, lalu menunggu data di baris 25.
+// Fungsi send mencetak status di baris 10, jeda di baris 11, lalu mengirim teks lewat channel di baris 13.
+// Data dari baris 13 diterima di baris 25, kemudian hasilnya ditampilkan di baris 27.
+// Fungsi send mencetak konfirmasi di baris 14; urutan cetak baris 14 dan baris 27 bisa berbeda.
