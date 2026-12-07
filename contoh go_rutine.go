@@ -28,6 +28,7 @@ func main() {
 
 }
 // Trace:
-// main: 17 -> 19 -> 21, lalu 23 -> 25 (menunggu) -> 27 (mencetak hasil).
-// send: 8 -> 10 -> 11 (jeda 2 detik) -> 13 (mengirim) -> 14 (mencetak status).
-// Baris 25 menunggu kiriman dari baris 13; cetakan baris 14 dan 27 bisa berbeda urutannya.
+// main (17) membuat channel tanpa buffer (19), menjalankan send (21), lalu menunggu data (25).
+// send (8) mencetak status (10), jeda 2 detik (11), lalu mengirim teks lewat channel (13).
+// Kiriman di baris 13 membuka tunggu di baris 25; main lalu mencetak data yang diterima (27).
+// send lanjut mencetak status di baris 14; urutan cetakan baris 14 dan 27 bisa berbeda.
