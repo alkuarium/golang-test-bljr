@@ -27,3 +27,4 @@ func main() {
 	fmt.Println("hasil dari data ", data) // Tampilkan data yang diterima.
 
 }
+// Logika: goroutine mengirim data lewat channel; main menunggu lalu menampilkannya.
