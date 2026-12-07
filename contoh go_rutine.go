@@ -27,4 +27,4 @@ func main() {
 	fmt.Println("hasil dari data ", data) // Tampilkan data yang diterima.
 
 }
-// Logika: goroutine mengirim data lewat channel; main menunggu lalu menampilkannya.
+// Trace: main 17->19->21 memulai send 8->10->11->13; main menunggu di 25 lalu cetak di 27, send lanjut ke 14.
