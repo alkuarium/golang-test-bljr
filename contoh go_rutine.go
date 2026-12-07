@@ -1,31 +1,29 @@
-package main // Gunakan package main agar program dapat dijalankan.
+package main
 
-import ( // Impor paket yang dibutuhkan program.
-	"fmt"  // Menampilkan teks ke terminal.
-	"time" // Memberi jeda sebelum goroutine mengirim data.
-) // Akhir daftar paket.
+import (
+	"fmt"
+	"time"
+)
 
-func send(anjay chan string) { // Mengirim data melalui channel dari goroutine.
+func send(anjay chan string) {
 
-	fmt.Println("ambil data dari channel") // Menandai goroutine mulai bekerja.
-	time.Sleep(2 * time.Second)            // Menunggu selama dua detik.
+	fmt.Println("ambil data dari channel") // Tampilkan status mulai.
+	time.Sleep(2 * time.Second)            // Jeda sebelum mengirim data.
 
-	anjay <- "data berhasil di ambil"      // Kirim data; pengiriman menunggu penerima.
-	fmt.Println("data terkirim ke chanel") // Menandai data sudah dikirim.
-} // Akhir fungsi send.
+	anjay <- "data berhasil di ambil"      // Kirim data lewat channel.
+	fmt.Println("data terkirim ke chanel") // Tampilkan status kirim.
+}
 
-func main() { // Titik awal program.
-	// Alur: buat channel, mulai goroutine, lalu main menunggu data.
-	// Goroutine mengirim setelah jeda; penerimaan membuka blokir main.
-	// Urutan dua pesan terakhir dapat berbeda karena keduanya berjalan konkuren.
-	kuku := make(chan string) // Buat channel string tanpa buffer.
+func main() {
+	// Alur: jalankan goroutine, tunggu data, lalu tampilkan hasil.
+	kuku := make(chan string) // Buat channel komunikasi.
 
-	go send(kuku) // Jalankan send secara konkuren.
+	go send(kuku) // Jalankan goroutine pengirim.
 
-	fmt.Println("tunggu dulu") // Tampilkan pesan sambil goroutine bekerja.
+	fmt.Println("tunggu dulu") // Tampilkan status menunggu.
 
-	data := <-kuku // Terima data dan tunggu jika belum tersedia.
+	data := <-kuku // Tunggu data dari goroutine.
 
 	fmt.Println("hasil dari data ", data) // Tampilkan data yang diterima.
 
-} // Akhir program utama.
+}
